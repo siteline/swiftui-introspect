@@ -1,4 +1,4 @@
-import SwiftUI
+import Foundation
 
 @MainActor
 public struct PlatformViewVersionPredicate<

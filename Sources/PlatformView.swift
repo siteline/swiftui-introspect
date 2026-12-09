@@ -1,4 +1,8 @@
+#if OpenSwiftUI
+public import OpenSwiftUI
+#else
 public import SwiftUI
+#endif
 
 #if canImport(UIKit)
 public typealias PlatformView = UIView

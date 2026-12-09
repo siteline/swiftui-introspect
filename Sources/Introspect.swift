@@ -1,4 +1,8 @@
+#if OpenSwiftUI
+public import OpenSwiftUI
+#else
 public import SwiftUI
+#endif
 
 /// The scope of introspection i.e. where introspect should look to find
 /// the desired target view relative to the applied `.introspect(...)`
@@ -134,7 +138,7 @@ struct IntrospectModifier<
 					if SwiftUIViewType.self == ViewType.self {
 						Color.white
 							.opacity(0)
-							.accessibility(hidden: true)
+							.hideMarkerFromAccessibility()
 					}
 				},
 			)
@@ -143,15 +147,25 @@ struct IntrospectModifier<
 					if needsAnchor {
 						anchor
 							.frame(width: 0, height: 0)
-							.accessibility(hidden: true)
+							.hideMarkerFromAccessibility()
 					}
 				},
 			)
 			.overlay(
 				probe
 					.frame(width: 0, height: 0)
-					.accessibility(hidden: true),
+					.hideMarkerFromAccessibility(),
 			)
+	}
+}
+
+private extension View {
+	func hideMarkerFromAccessibility() -> some View {
+		#if OpenSwiftUI
+		accessibilityRepresentation { EmptyView() }
+		#else
+		accessibility(hidden: true)
+		#endif
 	}
 }
 

@@ -1,4 +1,8 @@
+#if OpenSwiftUI
+import OpenSwiftUI
+#else
 import SwiftUI
+#endif
 
 /// The kind of entities introspection inserts around the receiver to find its target: an anchor behind it, and a probe
 /// in front of it.

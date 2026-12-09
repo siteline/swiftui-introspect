@@ -361,3 +361,5 @@ Here are some popular open source libraries powered by SwiftUI Introspect:
 - [PopupView](https://github.com/exyte/PopupView)
 
 If you're working on a library built on SwiftUI Introspect or know of one, feel free to submit a PR adding it to the list.
+
+For [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI) apps, the OpenSwiftUI project maintains [a fork with OpenSwiftUI support](https://github.com/OpenSwiftUIProject/swiftui-introspect).
